@@ -28,7 +28,7 @@ The server key is used only by the image-generation route. Ordinary browsing and
 
 ## Daily Court
 
-Run `supabase/daily-court.sql` after the main migration. A shared daily case opens at midnight and closes at 8 p.m. in America/New_York, including daylight-saving changes. The first visit during open hours selects the oldest published case that has never been featured. If no unfeatured cases exist, the courtroom waits for fresh uploads; the ordinary docket remains open. No background scheduler is needed.
+Run `supabase/daily-court.sql` after the main migration. A shared daily case opens at midnight and closes at 9 p.m. in America/New_York, including daylight-saving changes. The first visit during open hours selects the oldest published case that has never been featured. If no unfeatured cases exist, the courtroom waits for fresh uploads; the ordinary docket remains open. No background scheduler is needed.
 
 The daily case stays closed permanently after its deadline. A database trigger rejects late inserts and updates, including direct Supabase requests. Winners use the highest net score; ties share the verdict and a session with zero votes has no winner. The UI refreshes automatically at closing and midnight. The current ruling and previous ruling give users a reason to return.
 

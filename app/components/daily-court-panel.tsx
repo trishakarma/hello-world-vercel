@@ -190,7 +190,7 @@ export function DailyCourtPanel({
             ) : (
               <>
                 <p className="daily-instructions">
-                  Three captions take the stand. Deliver your verdict before 8
+                  Three captions take the stand. Deliver your verdict before 9
                   p.m., then return for the ruling.
                 </p>
                 {featured.captions.map((c, i) => {
