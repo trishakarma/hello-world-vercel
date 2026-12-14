@@ -33,7 +33,7 @@ export function DailyCourtPanel({
   const closingTime =
     session?.closes_at ||
     new Date(
-      Date.parse(dailyCourt.nextOpensAt) - 4 * 60 * 60 * 1000,
+      Date.parse(dailyCourt.nextOpensAt) - 3 * 60 * 60 * 1000,
     ).toISOString();
   const closed = clock >= Date.parse(closingTime);
   const countdown = countdownParts(
@@ -79,7 +79,7 @@ export function DailyCourtPanel({
           aria-label={`${closed ? "Next session opens" : "Verdicts close"} in ${countdown.hours} hours ${countdown.minutes} minutes ${countdown.seconds} seconds`}
         >
           <span>
-            {closed ? "NEXT SESSION · MIDNIGHT ET" : "VERDICTS CLOSE · 8 PM ET"}
+            {closed ? "NEXT SESSION · MIDNIGHT ET" : "VERDICTS CLOSE · 9 PM ET"}
           </span>
           <strong>
             {countdown.hours}
@@ -109,7 +109,7 @@ export function DailyCourtPanel({
           <p>
             {closed
               ? "The next daily case opens at midnight New York time. Come back to take your jury seat."
-              : "Upload fresh photo evidence to help stock the next session. Daily Court runs from midnight to 8 p.m. New York time."}
+              : "Upload fresh photo evidence to help stock the next session. Daily Court runs from midnight to 9 p.m. New York time."}
           </p>
           <a href="#docket" className="text-link">
             Explore the open docket ↓
@@ -241,7 +241,7 @@ export function DailyCourtPanel({
                 })}
                 {participated && (
                   <p className="juror-result">
-                    Your verdict is recorded. Come back after 8 p.m. to see
+                    Your verdict is recorded. Come back after 9 p.m. to see
                     which caption wins.
                   </p>
                 )}

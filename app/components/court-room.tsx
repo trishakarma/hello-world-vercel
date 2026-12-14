@@ -164,7 +164,7 @@ export function CourtRoom({
         ?.captions.some((c) => c.id === captionId);
       setNotice(
         isDaily
-          ? "Verdict recorded. Return after 8 p.m. New York time for the ruling."
+          ? "Verdict recorded. Return after 9 p.m. New York time for the ruling."
           : "Verdict recorded. You can change your mind anytime.",
       );
     } catch (err) {

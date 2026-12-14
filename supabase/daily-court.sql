@@ -22,7 +22,7 @@ returns setof public.daily_court_sessions language plpgsql security definer set 
 declare
   court_day date := (now() at time zone 'America/New_York')::date;
   starts timestamptz := (court_day::timestamp at time zone 'America/New_York');
-  ends timestamptz := ((court_day::timestamp + interval '20 hours') at time zone 'America/New_York');
+  ends timestamptz := ((court_day::timestamp + interval '21 hours') at time zone 'America/New_York');
   selected_case uuid;
 begin
   perform pg_advisory_xact_lock(7120301);
@@ -61,4 +61,8 @@ revoke all on function public.enforce_daily_court_deadline() from public, anon, 
 drop trigger if exists enforce_daily_court_deadline on public.caption_votes;
 create trigger enforce_daily_court_deadline before insert or update on public.caption_votes
 for each row execute function public.enforce_daily_court_deadline();
+-- Apply the new deadline to today and any already-created future sessions.
+update public.daily_court_sessions
+set closes_at = ((session_date::timestamp + interval '21 hours') at time zone 'America/New_York')
+where session_date >= (now() at time zone 'America/New_York')::date;
 commit;
